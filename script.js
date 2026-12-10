@@ -1,5 +1,11 @@
 // Definir una variable de nuestra llave de Google Apps
-const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbyyOx05ZVEQy9t5-rMDqsoFE7Lg_xHpx4TuDvGu90HL8iKxMVDoO72I7KEOx6JKsbcu/exec";
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzV2WwP_75NEaRAjU691IebtIM68ZJ8yHXkBBjJAhnkx-ZhCFqCSkyBOzn1FPXzI4CN/exec";
+
+
+const vistaLogin = document.getElementById("vistaLogin");
+const vistaApp = document.getElementById("vistaApp");
+
+document.getElementById("btnLogin").addEventListener('click', iniciarSesion);
 
 // Asignarle un evento al boton
 document.getElementById("btnCargar").addEventListener('click', obtenerDatos);
@@ -9,8 +15,56 @@ document.getElementById("btnAbrirPopUp").addEventListener('click', ()=> {
 })
 document.getElementById("btnCancelar").addEventListener('click', ()=> {
     ventana.style.display = "none";
-})
-document.getElementById("btnGuardar").addEventListener('click', guardarDatos)
+});
+
+document.getElementById("btnGuardar").addEventListener('click', guardarDatos);
+
+// Funcion Asincrona para login
+async function iniciarSesion() {
+
+    const usuario = document.getElementById("loginusuario").value;
+    const password = document.getElementById("loginPassword").value;
+    const mensaje = document.getElementById("mensajeLogin");
+
+    if(usuario === "" || password === "") {
+        mensaje.textContent = "Por favor ingresa los datos primero!!!!"
+        return;
+    }
+
+    mensaje.textContent = "Verificando datos....";
+
+    const datosLogin = {
+        accion: "LOGIN",
+        user: usuario,
+        password: password
+    };
+
+    try {
+        const respuesta = await fetch(URL_APPS_SCRIPT, {
+            method: 'POST',
+            redirect: 'follow',
+            body: JSON.stringify(datosLogin)
+        });
+
+        const resultado = await respuesta.json();
+
+        if(resultado.estado === 'Exito') {
+            mensaje.textContent = "";
+
+            vistaLogin.style.display = "none";
+            vistaApp.style.display = "block";
+
+            obtenerDatos();
+        }else {
+            mensaje.textContent = resultado.mensaje;
+        }
+    }catch(error) {
+        console.error("Error de login: ", error);
+        mensaje.textContent = "Error de conexion con el server"
+    }
+
+}
+
 
 // Funciones Sincronas / Asincronas
 async function obtenerDatos() {
