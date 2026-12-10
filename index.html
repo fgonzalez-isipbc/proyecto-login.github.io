@@ -7,30 +7,46 @@
     <title>Mi primer proyecto de peticiones WEB</title>
 </head>
 <body>
-    <h2>Tabla de datos desde la base de datos</h2>
-    <button id="btnCargar">Obtener datos</button>
+    
+    <div id="vistaLogin" class="caja-login">
+        <h2>Iniciar sesión</h2>
+        <label>Usuario:</label> <br>
+        <input type="text" id="loginusuario" placeholder="Ej. admin"><br><br>
 
-    <button id="btnAbrirPopUp">Agregar</button>
+        <label>Contraseña:</label> <br>
+        <input type="password" id="loginPassword" placeholder="Ej. 1234"><br><br>
 
-    <div id="contenedorTabla">
-        Haga clic en el boton para obtener los datos...
+        <button id="btnLogin">Entrar</button>
+        <p id="mensajeLogin" class="texto-error"></p>
+
     </div>
 
-    <div id="ventana" class="modal">
-        <di class="modal-contenido">
-            <h3>Agregar nuevo usuario:</h3>
-            <label>Nombre:</label><br>
-            <input type="text" id="campoNombre"><br><br>
+    <div id="vistaApp" style="display: none;">
+        <h2>Tabla de datos desde la base de datos</h2>
+        <button id="btnCargar">Obtener datos</button>
 
-            <label>Edad: </label><br>
-            <input type="number" id="campoEdad"><br><br>
+        <button id="btnAbrirPopUp">Agregar</button>
 
-            <label>Correo electronico:</label><br>
-            <input type="email" id="campoCorreo"><br><br>
+        <div id="contenedorTabla">
+            Haga clic en el boton para obtener los datos...
+        </div>
 
-            <button id="btnGuardar">Guardar</button>
-            <button id="btnCancelar">Cancelar</button>
+        <div id="ventana" class="modal">
+            <di class="modal-contenido">
+                <h3>Agregar nuevo usuario:</h3>
+                <label>Nombre:</label><br>
+                <input type="text" id="campoNombre"><br><br>
 
+                <label>Edad: </label><br>
+                <input type="number" id="campoEdad"><br><br>
+
+                <label>Correo electronico:</label><br>
+                <input type="email" id="campoCorreo"><br><br>
+
+                <button id="btnGuardar">Guardar</button>
+                <button id="btnCancelar">Cancelar</button>
+
+            </div>
         </div>
     </div>
 
