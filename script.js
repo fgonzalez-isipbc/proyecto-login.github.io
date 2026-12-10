@@ -214,6 +214,6 @@ async function eliminarRegistros(numeroFila) {
 
     }catch(error) {
         console.error('Error al eliminar el registro:', error);
-        alert('Error en la transaccion de eliminar registro!!!')
+        alert('Error en la transaccion de eliminar registro!!!');
     }
 }
