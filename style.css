@@ -50,3 +50,23 @@ input {
     width: 90%;;
     height: 25px;
 }
+
+.caja-login {
+    width: 300px;
+    margin: 80px auto;
+    padding: 25px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.caja-login input {
+    width: 92%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+.texto-error {
+    color: red;
+    font-size: 14px;
+}
